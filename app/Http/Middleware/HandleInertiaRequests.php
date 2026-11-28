@@ -22,6 +22,23 @@ class HandleInertiaRequests extends Middleware
                 'logout' => route('logout'),
                 'components' => route('admin.components.index'),
             ],
+            'adminModules' => function () use ($request): array {
+                if (! $request->user()) {
+                    return [];
+                }
+
+                $modules = [];
+
+                foreach (config('admin_modules') as $slug => $module) {
+                    $modules[] = [
+                        ...$module,
+                        'slug' => $slug,
+                        'url' => route('admin.modules.show', ['module' => $slug]),
+                    ];
+                }
+
+                return $modules;
+            },
             'componentCatalog' => function () use ($request): array {
                 if (! $request->user()) {
                     return [];

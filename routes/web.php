@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ComponentCatalogController;
+use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,9 @@ Route::middleware('guest')->group(function (): void {
 
 Route::middleware('auth')->group(function (): void {
     Route::get('/admin', fn () => Inertia::render('Admin/Dashboard'))->name('admin.dashboard');
+    Route::get('/admin/modulos/{module}', [ModuleController::class, 'show'])
+        ->where('module', '[a-z-]+')
+        ->name('admin.modules.show');
     Route::get('/admin/componentes', [ComponentCatalogController::class, 'index'])->name('admin.components.index');
     Route::get('/admin/componentes/{category}/{page}', [ComponentCatalogController::class, 'show'])
         ->where('category', '[a-z-]+')
