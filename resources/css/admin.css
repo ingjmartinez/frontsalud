@@ -1,0 +1,18 @@
+.admin-login { min-height: 100vh; display: grid; place-items: center; padding: 48px 20px; background: radial-gradient(ellipse at top left, #eaf8ed, transparent 60%), #f3f6fa; }
+.admin-login__panel { width: 100%; max-width: 480px; text-align: center; }
+.admin-login__panel form { text-align: left; }
+.admin-layout .app-menu { background: var(--fs-azul); }
+.admin-brand { background: #fff; border-radius: 50%; }
+.admin-nav-link { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 8px; border-radius: 8px; color: #fff; }
+.admin-nav-link:hover, .admin-nav-link[aria-current] { background: rgba(255, 255, 255, .14); color: #fff; }
+.admin-welcome { background: linear-gradient(120deg, #fff, #eaf8ed); }
+.admin-menu-toggle { display: none; }
+.admin-sidebar-overlay { display: none; }
+.admin-layout .app-menu { overflow-y: auto; }
+.admin-component-card { border: 1px solid rgba(11, 55, 125, .1); }
+.admin-component-card:hover { border-color: var(--fs-verde); }
+@media (max-width: 767.98px) {
+    .admin-menu-toggle { display: inline-flex; }
+    .admin-layout--menu-open .app-menu { margin-left: 0; z-index: 1005; }
+    .admin-layout--menu-open .admin-sidebar-overlay { display: block; position: fixed; inset: 0; background: rgba(11, 55, 125, .45); border: 0; z-index: 1004; }
+}

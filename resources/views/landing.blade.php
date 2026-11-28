@@ -95,6 +95,7 @@
                             <i class="ri-whatsapp-line align-middle me-1"></i> {{ $telefono }}
                         </a>
                         <a href="#contacto" class="btn btn-primary">Agendar cita</a>
+                        <a href="{{ route('login') }}" class="btn btn-outline-primary ms-2">Login</a>
                     </div>
                 </div>
 
@@ -273,7 +274,7 @@
         <section class="section">
             <div class="container">
                 <div class="row align-items-center gy-4">
-                    <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="col-lg-10 mx-auto">
                         <div class="text-muted">
                             <h5 class="fs-12 text-uppercase text-success">Misión</h5>
                             <h4 class="mb-3">Un centro diagnóstico plenamente humano</h4>
@@ -284,11 +285,6 @@
                         </div>
                     </div>
                     <!-- end col -->
-                    <div class="col-lg-6 col-sm-7 col-10 ms-auto order-1 order-lg-2">
-                        <div class="text-center">
-                            <img src="{{ asset('assets/images/landing/frontsalud/logo2.png') }}" alt="Front Salud" class="img-fluid" style="max-width: 260px;">
-                        </div>
-                    </div>
                 </div>
                 <!-- end row -->
 
@@ -626,7 +622,6 @@
                                             <img src="{{ asset($miembro['foto']) }}" alt="Retrato del profesional de Front Salud, foto {{ $loop->iteration }}" width="1500" height="2100" loading="lazy" decoding="async">
                                         </div>
                                         <div class="medico-card__ficha">
-                                            <img class="medico-card__logo" src="{{ asset('assets/images/landing/frontsalud/logo2.png') }}" alt="Front Salud" width="64" height="64" loading="lazy" decoding="async">
                                             <div>
                                                 <h4 class="medico-card__nombre" id="medico-nombre-{{ $loop->index }}">{{ $miembro['nombre'] }}</h4>
                                                 <p class="medico-card__especialidad">{{ $miembro['rol'] }}</p>
@@ -800,9 +795,6 @@
                 <div class="row">
                     <div class="col-lg-4 mt-4">
                         <div>
-                            <div class="logo-badge">
-                                <img src="{{ asset('assets/images/landing/frontsalud/logo2.png') }}" alt="Front Salud" height="44">
-                            </div>
                             <div class="mt-4 fs-13">
                                 <p class="text-white-50">Centro de Diagnóstico y Laboratorio</p>
                                 <p class="ff-secondary text-white-50">Front Salud es un servicio de la Fundación Valle de Hebrón, habilitado por el Ministerio de Salud Pública de la República Dominicana.</p>

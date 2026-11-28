@@ -1,11 +1,13 @@
 [variables]
 NIXPACKS_NODE_VERSION = "22"
+NPM_CONFIG_INCLUDE = "dev"
 
 [phases.build]
 cmds = [
-  "...",
   "mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache",
-  "chmod -R 777 storage bootstrap/cache"
+  "chmod -R 777 storage bootstrap/cache",
+  "npm run build",
+  "node -e \"const manifest = require('./public/build/manifest.json'); if (!manifest['resources/js/admin.js']) { throw new Error('Falta la entrada administrativa de Vite'); }\""
 ]
 
 [start]
