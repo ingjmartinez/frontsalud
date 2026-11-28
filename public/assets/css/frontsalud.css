@@ -156,6 +156,172 @@ a:hover {
     color: var(--fs-verde) !important;
 }
 
+.equipo-carrusel {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.equipo-swiper {
+    padding: 0 0 24px;
+}
+
+.equipo-swiper .swiper-slide {
+    height: auto;
+}
+
+.medico-card {
+    display: grid;
+    grid-template-columns: 48% minmax(0, 1fr);
+    min-height: 500px;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--vz-card-bg);
+    border: 1px solid rgba(11, 55, 125, 0.1);
+    border-bottom: 4px solid var(--fs-verde);
+    border-radius: 20px;
+    box-shadow: 0 14px 40px rgba(11, 55, 125, 0.08);
+}
+
+.medico-card__retrato {
+    position: relative;
+    min-height: 500px;
+    overflow: hidden;
+    background: var(--vz-light);
+}
+
+.medico-card__retrato img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.medico-card__ficha {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 28px;
+    padding: clamp(28px, 4vw, 48px);
+}
+
+.medico-card__logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.medico-card__nombre {
+    margin: 0 0 14px;
+    color: var(--fs-azul);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.medico-card__especialidad {
+    display: inline-block;
+    margin: 0;
+    padding: 7px 12px;
+    background: var(--fs-verde-claro);
+    border-radius: 8px;
+    color: #16682b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.medico-card__cita {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--fs-azul);
+    border-radius: 8px;
+    color: var(--fs-azul);
+    font-weight: 600;
+}
+
+.medico-card__cita:hover {
+    background: var(--fs-azul);
+    color: #fff;
+}
+
+.medico-card__cita:focus-visible {
+    outline: 3px solid var(--fs-azul-claro);
+    outline-offset: 4px;
+}
+
+.equipo-carrusel__controles:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.equipo-carrusel__control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 14px;
+    background: var(--vz-card-bg);
+    border: 1px solid rgba(11, 55, 125, 0.2);
+    border-radius: 10px;
+    color: var(--fs-azul);
+    font-weight: 600;
+}
+
+.equipo-carrusel__control:hover {
+    background: var(--fs-azul);
+    color: #fff;
+}
+
+.equipo-carrusel__control:focus-visible {
+    outline: 3px solid var(--fs-azul-claro);
+    outline-offset: 3px;
+}
+
+.equipo-carrusel__contador {
+    min-width: 48px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767.98px) {
+    .medico-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .medico-card__retrato {
+        min-height: clamp(340px, 70vw, 480px);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .medico-card {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: none;
+    }
+
+    .medico-card__retrato {
+        min-height: 340px;
+    }
+
+    .medico-card__ficha {
+        gap: 24px;
+        padding: 26px;
+    }
+}
+
 .footer-list li a {
     color: rgba(255, 255, 255, 0.65);
 }

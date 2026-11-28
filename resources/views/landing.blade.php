@@ -17,7 +17,7 @@
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/css/app.min.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/css/custom.min.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/frontsalud.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/frontsalud.css') }}?v={{ filemtime(public_path('assets/css/frontsalud.css')) }}" rel="stylesheet" type="text/css" />
 
 </head>
 
@@ -52,16 +52,12 @@
     ];
 
     $equipo = [
-        ['nombre' => 'Médico de muestra', 'rol' => 'Equipo médico', 'foto' => 'fotomedicos/medico1.jpg'],
-        ['nombre' => 'Médico de muestra 2', 'rol' => 'Equipo médico', 'foto' => 'fotomedicos/medico2.jpg'],
-        ['nombre' => 'Médico de muestra 3', 'rol' => 'Equipo médico', 'foto' => 'fotomedicos/medico3.jpg'],
-        ['nombre' => 'Dr. Froilán Valdez Lorenzo', 'rol' => 'Director Médico · Sonografía y Terapia Familiar', 'foto' => 'assets/images/users/avatar-2.jpg'],
-        ['nombre' => 'Lic. Ronasis Reyes Ramírez Ogando', 'rol' => 'Bioanálisis', 'foto' => 'assets/images/users/avatar-10.jpg'],
-        ['nombre' => 'Dr. Miguel Antonio Reyes Carrasco', 'rol' => 'Medicina Interna · Cardiología', 'foto' => 'assets/images/users/avatar-3.jpg'],
-        ['nombre' => 'Dr. Yory Junior Ávila Castillo', 'rol' => 'Obstetricia y Ginecología', 'foto' => 'assets/images/users/avatar-8.jpg'],
-        ['nombre' => 'Dr. Gerald Aquino Rosado', 'rol' => 'Medicina Familiar y Comunitaria', 'foto' => 'assets/images/users/avatar-5.jpg'],
-        ['nombre' => 'Dr. Juan Antonio Del Villar Bastardo', 'rol' => 'Medicina Interna', 'foto' => 'assets/images/users/avatar-4.jpg'],
-        ['nombre' => 'Lic. Cheila Rijo Guerrero', 'rol' => 'Enfermería', 'foto' => 'assets/images/users/avatar-6.jpg'],
+        ['nombre' => 'Dr. Nombre del médico', 'rol' => 'Especialidad por confirmar', 'foto' => 'fotomedicos/medico-muestra-01.jpg'],
+        ['nombre' => 'Nombre del profesional', 'rol' => 'Especialidad por confirmar', 'foto' => 'fotomedicos/medico-02.jpg'],
+        ['nombre' => 'Nombre del profesional', 'rol' => 'Especialidad por confirmar', 'foto' => 'fotomedicos/medico-03.jpg'],
+        ['nombre' => 'Nombre del profesional', 'rol' => 'Especialidad por confirmar', 'foto' => 'fotomedicos/medico-04.jpg'],
+        ['nombre' => 'Nombre del profesional', 'rol' => 'Especialidad por confirmar', 'foto' => 'fotomedicos/medico-05.jpg'],
+        ['nombre' => 'Nombre del profesional', 'rol' => 'Especialidad por confirmar', 'foto' => 'fotomedicos/medico-06.jpg'],
     ];
 
     $valores = [
@@ -614,28 +610,51 @@
                 <div class="row justify-content-center">
                     <div class="col-lg-8">
                         <div class="text-center mb-5">
-                            <h3 class="mb-3 fw-semibold">Nuestro <span class="text-success">equipo</span></h3>
-                            <p class="text-muted mb-4 ff-secondary">Profesionales aprobados por el Ministerio de Salud Pública para brindarte atención de calidad. (Fotos referenciales, en actualización)</p>
+                            <h3 class="mb-3 fw-semibold">Conoce a nuestro <span class="text-success">equipo médico</span></h3>
+                            <p class="text-muted mb-4 ff-secondary">Profesionales comprometidos con tu salud y bienestar.</p>
                         </div>
                     </div>
                 </div>
                 <!-- end row -->
-                <div class="row g-4">
-                    @foreach ($equipo as $miembro)
-                        <div class="col-lg-3 col-sm-6">
-                            <div class="card">
-                                <div class="card-body text-center p-4">
-                                    <div class="avatar-xl mx-auto mb-4 position-relative">
-                                        <img src="{{ asset($miembro['foto']) }}" alt="{{ $miembro['nombre'] }}" class="img-fluid rounded-circle" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async">
-                                    </div>
-                                    <h5 class="mb-1 text-body">{{ $miembro['nombre'] }}</h5>
-                                    <p class="text-muted mb-0 ff-secondary fs-13">{{ $miembro['rol'] }}</p>
+                <div class="equipo-carrusel" role="region" aria-roledescription="carrusel" aria-label="Equipo médico">
+                    <div class="swiper equipo-swiper" id="equipo-carrusel">
+                        <div class="swiper-wrapper">
+                            @foreach ($equipo as $miembro)
+                                <div class="swiper-slide">
+                                    <article class="medico-card" aria-labelledby="medico-nombre-{{ $loop->index }}">
+                                        <div class="medico-card__retrato">
+                                            <img src="{{ asset($miembro['foto']) }}" alt="Retrato del profesional de Front Salud, foto {{ $loop->iteration }}" width="1500" height="2100" loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="medico-card__ficha">
+                                            <img class="medico-card__logo" src="{{ asset('assets/images/landing/frontsalud/logo2.png') }}" alt="Front Salud" width="64" height="64" loading="lazy" decoding="async">
+                                            <div>
+                                                <h4 class="medico-card__nombre" id="medico-nombre-{{ $loop->index }}">{{ $miembro['nombre'] }}</h4>
+                                                <p class="medico-card__especialidad">{{ $miembro['rol'] }}</p>
+                                            </div>
+                                            <a class="medico-card__cita" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Hola, quisiera información para agendar una consulta en Front Salud.') }}" target="_blank" rel="noopener noreferrer">
+                                                <i class="ri-whatsapp-line" aria-hidden="true"></i>
+                                                Solicitar cita
+                                                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
                                 </div>
-                            </div>
-                            <!-- end card -->
+                            @endforeach
                         </div>
-                        <!-- end col -->
-                    @endforeach
+                    </div>
+                    <div class="equipo-carrusel__controles" hidden>
+                        <button class="equipo-carrusel__control" type="button" data-equipo-anterior aria-label="Profesional anterior" aria-controls="equipo-carrusel">
+                            <i class="ri-arrow-left-line" aria-hidden="true"></i>
+                        </button>
+                        <span class="equipo-carrusel__contador" data-equipo-contador aria-live="off" aria-atomic="true">1 / {{ count($equipo) }}</span>
+                        <button class="equipo-carrusel__control" type="button" data-equipo-siguiente aria-label="Profesional siguiente" aria-controls="equipo-carrusel">
+                            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </button>
+                        <button class="equipo-carrusel__control equipo-carrusel__pausa" type="button" data-equipo-pausa aria-controls="equipo-carrusel">
+                            <i class="ri-pause-line" data-equipo-pausa-icono aria-hidden="true"></i>
+                            <span data-equipo-pausa-texto>Pausar carrusel</span>
+                        </button>
+                    </div>
                 </div>
                 <!-- end row -->
             </div>
@@ -850,7 +869,7 @@
     <script src="{{ asset('assets/libs/swiper/swiper-bundle.min.js') }}"></script>
 
     <!-- landing init -->
-    <script src="{{ asset('assets/js/pages/landing.init.js') }}"></script>
+    <script src="{{ asset('assets/js/pages/landing.init.js') }}?v={{ filemtime(public_path('assets/js/pages/landing.init.js')) }}"></script>
 </body>
 
 </html>
