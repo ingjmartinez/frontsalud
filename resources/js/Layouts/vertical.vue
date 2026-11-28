@@ -4,6 +4,13 @@ import { Link, usePage } from '@inertiajs/vue3';
 
 const page = usePage();
 const menuOpen = ref(false);
+const modules = [
+    { title: 'Empleados', icon: 'ri-team-line' },
+    { title: 'Nómina', icon: 'ri-wallet-3-line' },
+    { title: 'Facturación', icon: 'ri-bill-line' },
+    { title: 'Calendario médico', icon: 'ri-calendar-check-line' },
+    { title: 'Laboratorio', icon: 'ri-test-tube-line' },
+];
 </script>
 
 <template>
@@ -29,6 +36,10 @@ const menuOpen = ref(false);
             <nav class="p-3">
                 <p class="text-white-50 text-uppercase fs-12 px-3">Gestión del centro</p>
                 <Link :href="page.props.urls.dashboard" class="admin-nav-link" :aria-current="page.component === 'Admin/Dashboard' ? 'page' : undefined" @click="menuOpen = false"><i class="ri-dashboard-line" aria-hidden="true"></i> Inicio</Link>
+                <div v-for="module in modules" :key="module.title" class="admin-nav-link" role="link" aria-disabled="true">
+                    <i :class="module.icon" aria-hidden="true"></i>
+                    <span>{{ module.title }}<small class="d-block text-white-50 fs-11">Próximamente</small></span>
+                </div>
                 <Link :href="page.props.urls.components" class="admin-nav-link" :aria-current="page.component === 'Admin/Components' || page.component.startsWith('Velzon/') ? 'page' : undefined" @click="menuOpen = false"><i class="ri-layout-grid-line" aria-hidden="true"></i> Componentes</Link>
                 <a :href="page.props.urls.landing" class="admin-nav-link"><i class="ri-global-line" aria-hidden="true"></i> Ver sitio web</a>
             </nav>

@@ -4,7 +4,7 @@
 .admin-layout .app-menu { background: var(--fs-azul); }
 .admin-brand { background: #fff; border-radius: 50%; }
 .admin-nav-link { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 8px; border-radius: 8px; color: #fff; }
-.admin-nav-link:hover, .admin-nav-link[aria-current] { background: rgba(255, 255, 255, .14); color: #fff; }
+.admin-nav-link:not([aria-disabled="true"]):hover, .admin-nav-link[aria-current] { background: rgba(255, 255, 255, .14); color: #fff; }
 .admin-welcome { background: linear-gradient(120deg, #fff, #eaf8ed); }
 .admin-menu-toggle { display: none; }
 .admin-sidebar-overlay { display: none; }
