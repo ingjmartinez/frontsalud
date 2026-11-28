@@ -8,6 +8,8 @@ const modules = [
     { title: 'Empleados', icon: 'ri-team-line', description: 'Expedientes, cargos y datos del personal.' },
     { title: 'Nómina', icon: 'ri-wallet-3-line', description: 'Períodos de pago, ingresos y descuentos.' },
     { title: 'Facturación', icon: 'ri-bill-line', description: 'Servicios, facturas, cobros y saldos.' },
+    { title: 'Calendario médico', icon: 'ri-calendar-check-line', description: 'Agenda de consultas, horarios y disponibilidad de los médicos.' },
+    { title: 'Laboratorio', icon: 'ri-test-tube-line', description: 'Solicitudes de análisis, seguimiento de muestras y resultados.' },
 ];
 </script>
 
